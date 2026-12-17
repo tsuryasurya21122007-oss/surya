@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surya's Website</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#080b20,#142c55);
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #080b20;
+}
+
+.logo {
+    font-size: 28px;
+    color: #00e5ff;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+}
+
+nav a:hover {
+    color: #00e5ff;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero span {
+    color: #00e5ff;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #00e5ff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 70px 10%;
+    text-align: center;
+}
+
+h2 {
+    color: #00e5ff;
+    font-size: 35px;
+    margin-bottom: 30px;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.card {
+    width: 230px;
+    padding: 30px;
+    background: #172849;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 20px #00e5ff;
+}
+
+.card h3 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.about p {
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+.contact p {
+    margin-bottom: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080b20;
+    color: #aaa;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SURYA.</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Welcome to <span>My Website</span></h1>
+    <p>Creative Mind | Future Developer | IT Student</p>
+    <button onclick="showMessage()">Explore More</button>
+</div>
+
+<section class="about" id="about">
+    <h2>About Me</h2>
+    <p>
+        Hello! I am Surya T.
+        I am an Information Technology student.
+        I love coding, designing and creating
+        modern websites.
+    </p>
+</section>
+
+<section id="skills">
+    <h2>My Skills</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>HTML</h3>
+            <p>Web page structure</p>
+        </div>
+        <div class="card">
+            <h3>CSS</h3>
+            <p>Beautiful web design</p>
+        </div>
+        <div class="card">
+            <h3>Java</h3>
+            <p>Programming skills</p>
+        </div>
+        <div class="card">
+            <h3>JavaScript</h3>
+            <p>Interactive websites</p>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <p>Thank you for visiting my website!</p>
+    <button onclick="showMessage()">Say Hello</button>
+</section>
+
+<footer>
+    © 2026 Surya T | My Personal Website
+</footer>
+
+<script>
+function showMessage() {
+    alert("Welcome to Surya's Website!");
+}
+</script>
+
+</body>
+</html>
