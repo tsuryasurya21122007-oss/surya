@@ -4,150 +4,332 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Surya's Website</title>
+<title>Surya | Creative Developer</title>
 
 <style>
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#080b20,#142c55);
+    background: #080b18;
     color: white;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --cyan: #00e5ff;
+    --purple: #a855f7;
+    --card: #141b30;
 }
 
 header {
+    width: 100%;
+    padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 8%;
-    background: #080b20;
+    background: rgba(8,11,24,.9);
+    backdrop-filter: blur(15px);
+    position: fixed;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #ffffff12;
 }
 
 .logo {
     font-size: 28px;
-    color: #00e5ff;
-    font-weight: bold;
+    font-weight: 800;
+    color: var(--cyan);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
 }
 
 nav a {
-    color: white;
     text-decoration: none;
-    margin: 12px;
+    color: white;
+    transition: .3s;
 }
 
 nav a:hover {
-    color: #00e5ff;
+    color: var(--cyan);
 }
 
-.hero {
-    min-height: 85vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 25px;
-}
-
-.hero h1 {
-    font-size: 55px;
-    margin-bottom: 20px;
-}
-
-.hero span {
-    color: #00e5ff;
-}
-
-.hero p {
-    font-size: 20px;
-    color: #cbd5e1;
-    margin-bottom: 30px;
-}
-
-button {
-    padding: 14px 30px;
+.menu {
+    display: none;
+    color: white;
+    font-size: 28px;
+    background: none;
     border: none;
-    border-radius: 30px;
-    background: #00e5ff;
-    font-size: 16px;
-    font-weight: bold;
     cursor: pointer;
 }
 
-button:hover {
-    background: white;
-    transform: scale(1.05);
+.hero {
+    min-height: 100vh;
+    padding: 130px 10% 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background:
+    radial-gradient(circle at 80% 40%,#37206a55,transparent 35%),
+    radial-gradient(circle at 10% 80%,#006c9c33,transparent 35%);
 }
 
-section {
-    padding: 70px 10%;
-    text-align: center;
+.hero-content {
+    max-width: 650px;
+    animation: slideIn 1s ease;
 }
 
-h2 {
-    color: #00e5ff;
-    font-size: 35px;
+.tag {
+    color: var(--cyan);
+    border: 1px solid #00e5ff66;
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    background: #00e5ff12;
+}
+
+.hero h1 {
+    font-size: clamp(42px,6vw,75px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,var(--cyan),var(--purple));
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #aab4cc;
+    font-size: 18px;
+    line-height: 1.8;
     margin-bottom: 30px;
 }
 
-.cards {
+.buttons {
     display: flex;
-    justify-content: center;
+    gap: 15px;
     flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 27px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.primary {
+    background: linear-gradient(90deg,var(--cyan),var(--purple));
+    color: #080b18;
+}
+
+.secondary {
+    border: 1px solid var(--cyan);
+    color: var(--cyan);
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px #00e5ff66;
+}
+
+.profile {
+    width: 290px;
+    height: 290px;
+    min-width: 230px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,var(--cyan),var(--purple));
+    box-shadow: 0 0 70px #00e5ff44;
+    animation: float 4s ease-in-out infinite;
+}
+
+.profile-inner {
+    width: 275px;
+    height: 275px;
+    border-radius: 50%;
+    background: #11182d;
+    display: grid;
+    place-items: center;
+    font-size: 90px;
+    color: var(--cyan);
+    font-weight: bold;
+}
+
+section {
+    padding: 100px 10%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+.section-title span {
+    color: var(--cyan);
+}
+
+.subtitle {
+    text-align: center;
+    color: #aab4cc;
+    margin-bottom: 50px;
+}
+
+.about {
+    background: #0d1224;
+}
+
+.about-box {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px;
+    border: 1px solid #ffffff18;
+    border-radius: 20px;
+    background: var(--card);
+    text-align: center;
+    line-height: 2;
+    color: #b9c3d8;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
     gap: 25px;
 }
 
 .card {
-    width: 230px;
+    background: var(--card);
+    border: 1px solid #ffffff18;
+    border-radius: 18px;
     padding: 30px;
-    background: #172849;
-    border-radius: 15px;
-    transition: 0.3s;
+    transition: .4s;
 }
 
 .card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 0 20px #00e5ff;
+    transform: translateY(-12px);
+    border-color: var(--cyan);
+    box-shadow: 0 10px 35px #00e5ff20;
+}
+
+.card .emoji {
+    font-size: 38px;
+    margin-bottom: 18px;
 }
 
 .card h3 {
-    color: #00e5ff;
+    color: var(--cyan);
     margin-bottom: 15px;
+    font-size: 22px;
 }
 
-.about p {
-    line-height: 1.8;
-    color: #cbd5e1;
+.card p {
+    color: #aab4cc;
+    line-height: 1.7;
+}
+
+.contact {
+    background:
+    radial-gradient(circle at center,#22205b66,transparent 65%),
+    #0d1224;
+    text-align: center;
 }
 
 .contact p {
-    margin-bottom: 20px;
+    color: #aab4cc;
+    margin-bottom: 30px;
 }
 
 footer {
     text-align: center;
     padding: 25px;
-    background: #080b20;
-    color: #aaa;
+    background: #080b18;
+    color: #8993aa;
 }
 
-@media(max-width:600px) {
-    header {
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: 1s;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media(max-width:750px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 150px;
+    }
+
+    .profile {
+        width: 220px;
+        height: 220px;
+    }
+
+    .profile-inner {
+        width: 205px;
+        height: 205px;
+        font-size: 65px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: #10172c;
         flex-direction: column;
-        gap: 20px;
+        text-align: center;
     }
 
-    nav a {
-        margin: 5px;
-        font-size: 13px;
+    nav.active {
+        display: flex;
     }
 
-    .hero h1 {
-        font-size: 36px;
+    .menu {
+        display: block;
+    }
+
+    section {
+        padding: 75px 7%;
+    }
+
+    .section-title {
+        font-size: 32px;
     }
 }
 </style>
@@ -157,67 +339,184 @@ footer {
 
 <header>
     <div class="logo">SURYA.</div>
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+
+    <nav id="nav">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#skills" onclick="closeMenu()">Skills</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
     </nav>
 </header>
 
+<!-- HOME -->
+
 <div class="hero" id="home">
-    <h1>Welcome to <span>My Website</span></h1>
-    <p>Creative Mind | Future Developer | IT Student</p>
-    <button onclick="showMessage()">Explore More</button>
+
+    <div class="hero-content">
+        <div class="tag">✦ Welcome to my portfolio</div>
+
+        <h1>Hello, I'm <span>SURYA T</span></h1>
+
+        <p>
+            Information Technology Student
+            <br>
+            Creative Thinker | Web Developer
+            <br>
+            Building beautiful digital experiences.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">
+                View My Work →
+            </a>
+
+            <a href="#contact" class="btn secondary">
+                Contact Me
+            </a>
+        </div>
+    </div>
+
+    <div class="profile">
+        <div class="profile-inner">ST.</div>
+    </div>
+
 </div>
 
-<section class="about" id="about">
-    <h2>About Me</h2>
-    <p>
-        Hello! I am Surya T.
-        I am an Information Technology student.
-        I love coding, designing and creating
-        modern websites.
-    </p>
+<!-- ABOUT -->
+
+<section class="about reveal" id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <p class="subtitle">Get to know me</p>
+
+    <div class="about-box">
+        Hi! I am Surya T, an Information Technology student.
+
+        I am passionate about web development, programming
+        and technology.
+
+        I enjoy learning new skills and creating creative
+        websites using modern technologies.
+
+        My goal is to become a successful software developer.
+    </div>
+
 </section>
 
-<section id="skills">
-    <h2>My Skills</h2>
-    <div class="cards">
+<!-- SKILLS -->
+
+<section class="reveal" id="skills">
+
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <p class="subtitle">Technologies I am learning</p>
+
+    <div class="grid">
+
         <div class="card">
+            <div class="emoji">🌐</div>
             <h3>HTML</h3>
-            <p>Web page structure</p>
+            <p>Creating structured and meaningful web pages.</p>
         </div>
+
         <div class="card">
+            <div class="emoji">🎨</div>
             <h3>CSS</h3>
-            <p>Beautiful web design</p>
+            <p>Designing stylish and responsive websites.</p>
         </div>
+
         <div class="card">
-            <h3>Java</h3>
-            <p>Programming skills</p>
-        </div>
-        <div class="card">
+            <div class="emoji">⚡</div>
             <h3>JavaScript</h3>
-            <p>Interactive websites</p>
+            <p>Building interactive website features.</p>
         </div>
+
+        <div class="card">
+            <div class="emoji">☕</div>
+            <h3>Java</h3>
+            <p>Learning programming and problem solving.</p>
+        </div>
+
     </div>
 </section>
 
-<section class="contact" id="contact">
-    <h2>Contact Me</h2>
-    <p>Thank you for visiting my website!</p>
-    <button onclick="showMessage()">Say Hello</button>
+<!-- PROJECTS -->
+
+<section class="about reveal" id="projects">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <p class="subtitle">Some of my learning projects</p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="emoji">💻</div>
+            <h3>Personal Portfolio</h3>
+            <p>A personal website created using HTML and CSS.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🚀</div>
+            <h3>Web Design</h3>
+            <p>A creative responsive web design project.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">⌨️</div>
+            <h3>Java Programs</h3>
+            <p>Basic Java programming practice projects.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact reveal" id="contact">
+
+    <h2 class="section-title">Let's <span>Connect</span></h2>
+
+    <p>Thank you for visiting my personal website!</p>
+
+    <a class="btn primary"
+       href="https://github.com/tsuryasury­a21122007-oss">
+       Visit My GitHub →
+    </a>
+
 </section>
 
 <footer>
-    © 2026 Surya T | My Personal Website
+    © 2026 SURYA T | Designed with ❤️
 </footer>
 
 <script>
-function showMessage() {
-    alert("Welcome to Surya's Website!");
+function toggleMenu() {
+    document.getElementById("nav").classList.toggle("active");
 }
+
+function closeMenu() {
+    document.getElementById("nav").classList.remove("active");
+}
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
 </script>
 
 </body>
 </html>
+
